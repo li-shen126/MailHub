@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="MailHub.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="MailHub">
+
+    <Grid x:Name="RootGrid" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 自定义标题栏 -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0,16,0" Background="Transparent">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Image Width="24" Height="24" Source="ms-appx:///Assets/mailhub-icon.png" />
+                <TextBlock Text="MailHub" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <NavigationView
+            x:Name="Nav"
+            Grid.Row="1"
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="True"
+            IsPaneToggleButtonVisible="True"
+            OpenPaneLength="248"
+            SelectionChanged="Nav_SelectionChanged"
+            Background="Transparent">
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="统一收件箱" Tag="all" Icon="Mail" />
+                <NavigationViewItem Content="未读邮件" Tag="unread" Icon="Read" />
+                <NavigationViewItem Content="星标邮件" Tag="starred" Icon="Favorite" />
+                <NavigationViewItem Content="垃圾邮件" Tag="junk">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7BA;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItemSeparator />
+                <NavigationViewItem Content="账户管理" Tag="accounts" Icon="Contact" />
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame" />
+        </NavigationView>
+
+    </Grid>
+</Window>
